@@ -1,12 +1,68 @@
-# React + Vite
+# 🖥️ Frontend - Bus App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 📖 Descripción
+Aplicación frontend en **React 18 (Vite + SWC)** para consumir la API del backend (Bus API).
 
-Currently, two official plugins are available:
+Muestra:
+- Una tabla con buses.
+- Paginación con botones "Previous" y "Next".
+- Un botón **View** en cada fila para consultar `/bus/{id}`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## Expanding the ESLint configuration
+## ⚙️ Instalación y ejecución
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 1️⃣ Clonar el repositorio
+```bash
+git clone git@github.com:MarceloAM94/frontend-bus-app.git
+cd frontend-bus-app
+```
+
+### 2️⃣ Instalar dependencias
+```bash
+npm install
+```
+
+### 3️⃣ Levantar el servidor de desarrollo
+```bash
+npm run dev
+```
+
+👉 La app estará en `http://localhost:5173`.
+
+---
+
+## 🔗 Conexión con el backend
+- El backend debe estar corriendo en `http://localhost:8080`.
+- Los requests usan **Basic Auth**:
+  - Usuario: `admin`
+  - Contraseña: `12345`
+
+---
+
+## 📦 Estructura principal
+```
+src/
+├── App.jsx        # Tabla con buses, paginación y botón View
+├── App.css        # Estilos basados en la paleta del logo
+└── main.jsx       # Render principal de React
+```
+
+---
+
+## 🎨 Estilos
+La tabla y botones usan una paleta de colores inspirada en el logo de la empresa:
+
+- Morado oscuro: `#6B1D82`
+- Fucsia fuerte: `#E5007E`
+- Rosa claro: `#F38CB8`
+- Blanco de fondo: `#FFFFFF`
+
+---
+
+## ✅ Funcionalidades
+- Consume el endpoint `/bus?page=0&size=5` y muestra los resultados en tabla.
+- Paginación con botones "Previous" y "Next".
+- Botón **View** en cada fila → hace fetch a `/bus/{id}` y muestra los detalles en un `alert`.
+
+---
